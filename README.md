@@ -2,9 +2,9 @@
 
 English documentation. For Portuguese, see [README-BR.md](README-BR.md).
 
-Input extension for [Inkscape](https://inkscape.org/) that lets you open and view **HP-GL/PLT** (`.plt`) and **HP-GL** (`.hpgl`) files.
+Input and output extension for [Inkscape](https://inkscape.org/) that lets you open, edit, and save **HP-GL/PLT** (`.plt`) and **HP-GL** (`.hpgl`) files.
 
-Conversion is handled by [plotconvert](https://github.com/rhafaelcm/plotconvert), which turns the file into SVG before Inkscape loads it.
+Conversion is handled by [plotconvert](https://github.com/rhafaelcm/plotconvert), which converts between SVG and plotter formats.
 
 ## Requirements
 
@@ -59,18 +59,39 @@ Restart Inkscape after installation or update.
 
 ## Usage
 
+### Open
+
 1. Open Inkscape.
 2. Go to **File -> Open** (or **File -> Import**).
 3. Select the **HP-GL/PLT (*.plt)** or **HP-GL (*.hpgl)** filter.
-4. Choose the file and click **Open**.
+4. Choose **HP-GL dialect**: **HP-GL/2 (default)** or **Classic HP-GL**.
+5. Choose the file and click **Open**.
+
+plotconvert auto-detects the input format. The dialect option is kept for consistency with export and for files that may need explicit classic HP-GL handling.
 
 The drawing is converted to SVG and shown in the document. Plotter pens appear as layers `PEN_001`, `PEN_002`, and so on.
+
+### Save
+
+1. Edit the drawing in Inkscape.
+2. Go to **File -> Save As** (or **File -> Save a Copy**).
+3. Select **HP-GL/PLT (*.plt)** or **HP-GL (*.hpgl)**.
+4. Choose **HP-GL dialect**:
+   - **HP-GL/2 (default)** — modern plotter format with HP-GL/2 preamble
+   - **Classic HP-GL** — commands terminated by `;`, without HP-GL/2 preamble
+5. Choose the destination and save.
+
+The document is exported to PLT/HP-GL through plotconvert. Some SVG features may be lost in the conversion.
 
 ## Troubleshooting
 
 ### `.hpgl` files do not open
 
 Inkscape already includes a native `.hpgl` input extension that may take precedence when opening via double-click or the command line. In that case, use **File -> Open**, explicitly select the **HP-GL (*.hpgl)** filter from this extension, and choose the file.
+
+### Saving as `.plt` fails
+
+Make sure you select **HP-GL/PLT (*.plt)** from this extension in **File -> Save As**, not the built-in **HP Graphics Language file (*.hpgl)** exporter. Re-run `./install.sh` if the output extensions are missing.
 
 ### Other errors
 
@@ -89,11 +110,15 @@ ls -l ~/.var/app/org.inkscape.Inkscape/config/inkscape/extensions/plt2inkscape/b
 
 ```
 plt2inkscape/
-├── plt2inkscape_plt.inx   # registers *.plt
-├── plt2inkscape_hpgl.inx  # registers *.hpgl
-├── plt_input.py           # entry point for .plt
-├── hpgl_input.py          # entry point for .hpgl
-├── plt2inkscape.py        # conversion logic
+├── plt2inkscape_plt.inx         # open *.plt
+├── plt2inkscape_hpgl.inx        # open *.hpgl
+├── plt2inkscape_plt_output.inx  # save *.plt
+├── plt2inkscape_hpgl_output.inx # save *.hpgl
+├── plt_input.py                 # entry point for .plt input
+├── hpgl_input.py                # entry point for .hpgl input
+├── plt_output.py                # entry point for .plt output
+├── hpgl_output.py               # entry point for .hpgl output
+├── plt2inkscape.py              # conversion logic
 ├── bin/                   # plotconvert binary (downloaded on install)
 ├── install.sh             # install and update
 ├── install-and-update.sh  # shortcut to install.sh

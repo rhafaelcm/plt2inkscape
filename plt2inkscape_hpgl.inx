@@ -2,10 +2,6 @@
 <inkscape-extension xmlns="http://www.inkscape.org/namespace/inkscape/extension">
   <name>HP-GL Input</name>
   <id>org.rhafaelcm.input.hpgl</id>
-  <param name="dialect" type="optiongroup" appearance="combo" gui-text="HP-GL dialect">
-    <option value="hpgl2">HP-GL/2 (default)</option>
-    <option value="hpgl">Classic HP-GL</option>
-  </param>
   <input>
     <extension>.hpgl</extension>
     <mimetype>application/x-hpgl</mimetype>

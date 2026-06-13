@@ -64,10 +64,9 @@ Reinicie o Inkscape após a instalação ou atualização.
 1. Abra o Inkscape.
 2. Vá em **Arquivo → Abrir** (ou **Arquivo → Importar**).
 3. Selecione o filtro **HP-GL/PLT (*.plt)** ou **HP-GL (*.hpgl)**.
-4. Escolha o **Dialeto HP-GL**: **HP-GL/2 (padrão)** ou **HP-GL clássico**.
-5. Escolha o arquivo e clique em **Abrir**.
+4. Escolha o arquivo e clique em **Abrir**.
 
-O plotconvert detecta automaticamente o formato de entrada. A opção de dialeto é mantida para consistência com a exportação e para arquivos que possam precisar de tratamento explícito como HP-GL clássico.
+O plotconvert detecta automaticamente se o arquivo usa HP-GL clássico ou HP-GL/2.
 
 O desenho será convertido para SVG e exibido no documento. Canetas do plotter aparecem como camadas `PEN_001`, `PEN_002`, etc.
 

@@ -58,13 +58,6 @@ def add_dialect_argument(pars):
     )
 
 
-def plotconvert_import_args(dialect):
-    args = ["--to", "svg"]
-    if dialect == DIALECT_HPGL:
-        args.extend(["--plt-dialect", DIALECT_HPGL])
-    return args
-
-
 def plotconvert_export_args(dialect):
     if dialect == DIALECT_HPGL:
         return ["--to", DIALECT_HPGL]
@@ -76,21 +69,12 @@ class Plt2InkscapeInputBase(inkex.CallExtension):
 
     output_ext = "svg"
 
-    def add_arguments(self, pars):
-        add_dialect_argument(pars)
-
     def call(self, input_file, output_file):
         executable = plotconvert_executable()
         ensure_plotconvert_executable(executable)
-        dialect = getattr(self.options, "dialect", DEFAULT_DIALECT)
         run_plotconvert(
             executable,
-            [
-                *plotconvert_import_args(dialect),
-                "-o",
-                output_file,
-                input_file,
-            ],
+            ["--to", "svg", "-o", output_file, input_file],
         )
 
 

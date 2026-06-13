@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<inkscape-extension xmlns="http://www.inkscape.org/namespace/inkscape/extension">
+  <name>HP-GL Output (plotconvert)</name>
+  <id>org.rhafaelcm.output.hpgl</id>
+  <param name="dialect" type="optiongroup" appearance="combo" gui-text="HP-GL dialect">
+    <option value="hpgl2">HP-GL/2 (default)</option>
+    <option value="hpgl">Classic HP-GL</option>
+  </param>
+  <output>
+    <extension>.hpgl</extension>
+    <mimetype>application/x-hpgl</mimetype>
+    <filetypename>HP-GL (*.hpgl)</filetypename>
+    <filetypetooltip>Export an HP-GL plotter file</filetypetooltip>
+    <dataloss>true</dataloss>
+  </output>
+  <script>
+    <command location="inx" interpreter="python">hpgl_output.py</command>
+  </script>
+</inkscape-extension>

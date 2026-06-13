@@ -2,6 +2,10 @@
 <inkscape-extension xmlns="http://www.inkscape.org/namespace/inkscape/extension">
   <name>HP-GL/PLT Input</name>
   <id>org.rhafaelcm.input.plt</id>
+  <param name="dialect" type="optiongroup" appearance="combo" gui-text="HP-GL dialect">
+    <option value="hpgl2">HP-GL/2 (default)</option>
+    <option value="hpgl">Classic HP-GL</option>
+  </param>
   <input>
     <extension>.plt</extension>
     <mimetype>application/x-hpgl</mimetype>

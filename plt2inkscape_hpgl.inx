@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<inkscape-extension xmlns="http://www.inkscape.org/namespace/inkscape/extension">
+  <name>HP-GL Input</name>
+  <id>org.rhafaelcm.input.hpgl</id>
+  <input>
+    <extension>.hpgl</extension>
+    <mimetype>application/x-hpgl</mimetype>
+    <filetypename>HP-GL (*.hpgl)</filetypename>
+    <filetypetooltip>Classic HP-GL plotter file</filetypetooltip>
+  </input>
+  <script>
+    <command location="inx" interpreter="python">hpgl_input.py</command>
+  </script>
+</inkscape-extension>

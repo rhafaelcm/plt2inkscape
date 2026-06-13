@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<inkscape-extension xmlns="http://www.inkscape.org/namespace/inkscape/extension">
+  <name>HP-GL/PLT Input</name>
+  <id>org.rhafaelcm.input.plt</id>
+  <input>
+    <extension>.plt</extension>
+    <mimetype>application/x-hpgl</mimetype>
+    <filetypename>HP-GL/PLT (*.plt)</filetypename>
+    <filetypetooltip>HP-GL/HP-GL2 plotter file</filetypetooltip>
+  </input>
+  <script>
+    <command location="inx" interpreter="python">plt_input.py</command>
+  </script>
+</inkscape-extension>
